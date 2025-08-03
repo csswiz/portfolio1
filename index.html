@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Security Verification</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    #start-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      color: #0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      font-size: 1.5em;
+    }
+
+    #start-screen button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background: black;
+      border: 2px solid #0f0;
+      color: #0f0;
+      cursor: pointer;
+    }
+
+    #terminal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      color: #00ff00;
+      padding: 30px;
+      font-size: 1.2em;
+      white-space: pre-wrap;
+      display: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="start-screen">
+  <div>🔒 Security Check Required</div>
+  <button onclick="startHack()">Click to Begin</button>
+</div>
+
+<div id="terminal" id="overlay"></div>
+
+<script>
+  // Matrix Background
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = "01";
+  const fontSize = 14;
+  const columns = Math.floor(canvas.width / fontSize);
+  const drops = Array(columns).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+  setInterval(drawMatrix, 50);
+
+  // Fake Hacking Sequence
+  const terminal = document.getElementById("terminal");
+
+  const steps = [
+    "Initializing connection...",
+    "Bypassing firewall...",
+    "Connection secured.",
+    "Capturing IP address...",
+    "IP address captured.",
+    "Hijacking front camera...",
+    "Camera access granted.",
+    "Scanning system files...",
+    "System access obtained.",
+    "Uploading data to remote server...",
+    "Operation completed. You're exposed."
+  ];
+
+  const alerts = [
+    null,
+    null,
+    "Secure connection established.",
+    "Capturing IP...",
+    "IP address captured successfully.",
+    "Hijacking front camera...",
+    "Camera access granted.",
+    null,
+    "Root access granted.",
+    "Data transfer in progress...",
+    "WARNING: Your system is no longer private."
+  ];
+
+  function startHack() {
+    document.getElementById("start-screen").style.display = "none";
+    terminal.style.display = "block";
+    let i = 0;
+
+    function next() {
+      if (i < steps.length) {
+        terminal.innerText += steps[i] + "\n";
+
+        if (alerts[i]) {
+          setTimeout(() => alert(alerts[i]), 300);
+        }
+
+        i++;
+        setTimeout(next, 1800);
+      }
+    }
+
+    next();
+  }
+</script>
+
+</body>
+</html>
